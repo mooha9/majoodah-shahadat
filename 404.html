@@ -13,10 +13,10 @@
   p=p.toLowerCase().replace(/\/index\.html?$/,"/").replace(/\/+/g,"/");if(p.charAt(p.length-1)!=="/")p+="/";
   function lev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++)d[i]=[i];for(j=0;j<=n;j++)d[0][j]=j;for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
   var best=null,bd=9;
-  for(var i=0;i<P.length;i++){var q=P[i];if(q==="/")continue;
+  if(p==="/"){best="/";bd=0}else for(var i=0;i<P.length;i++){var q=P[i];if(q==="/")continue;
     if(p===q){best=q;bd=0;break}
     if(p.indexOf(q)===0&&(!best||q.length>best.length)&&bd>0){best=q;bd=0.5;continue}
-    var d=lev(p,q);if(d<bd&&d<=Math.max(1,Math.floor(q.length/5))){best=q;bd=d}}
+    var d=lev(p,q);if(d<bd&&d<=Math.max(2,Math.floor(q.length/4))){best=q;bd=d}}
   if(best&&best!==raw)location.replace(best+location.search+location.hash);
 })();
 </script>
